@@ -93,7 +93,7 @@ Contributions are welcome.
 
 ## License
 
-No license file is currently present in this repository. Add a `LICENSE` file to define usage terms.
+License is currently **not specified** for this repository.
 
 ## Author
 
