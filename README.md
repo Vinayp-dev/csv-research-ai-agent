@@ -1,137 +1,101 @@
-# AI-Agent
-# Query CSV Data with Web Scraping and LLM Integration 📊
+# AI-Agent 📊
 
-## Project Description
-This project is a **Streamlit-based dashboard** designed to query data from a CSV file, perform web scraping for selected entities, and generate concise summaries using a local **LLM (Llama 2 model)**. The tool simplifies data exploration by integrating search results and providing meaningful insights.
+[![Python](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/)
+[![Streamlit](https://img.shields.io/badge/Framework-Streamlit-red.svg)](https://streamlit.io/)
+[![Status](https://img.shields.io/badge/Status-Active-success.svg)](#)
+[![License](https://img.shields.io/badge/License-Not%20Specified-lightgrey.svg)](#license)
 
----
+A Streamlit-based AI dashboard that enriches CSV data with live web search context and generates concise summaries using a local LLM.
 
-## Features
-- **CSV Upload**: Load your data and explore it interactively.
-- **Web Scraping**: Fetch relevant information for selected entities via Bing search.
-- **Custom Query Templates**: Use dynamic placeholders to tailor your search queries.
-- **Local LLM Integration**: Summarize search results using Llama 2.
-- **Downloadable Results**: Export processed data and summaries to CSV.
+## Overview
 
----
-## Llama 2 7B Model Specifications
+AI-Agent helps you explore tabular data by combining CSV-driven entity selection, Bing web scraping, and local LLM summarization. It is useful for lightweight research workflows where you want quick, contextual insights without relying on hosted LLM APIs.
 
-The `llama-2-7b-chat.ggmlv3.q6_K.bin` model is a variant of the Llama 2 7B model, specifically fine-tuned for chat applications, with optimizations for efficient performance. Below are the key specifications of the model:
+## Key Features
 
-1. **Model Type**: Llama 2 with 7 billion parameters, fine-tuned for conversational tasks (chat-based AI).
-2. **Quantization**: The model uses `q6_K` quantization, which reduces the model size and makes it more efficient to run, though with some trade-offs in accuracy. This quantization is a 6-bit format.
-3. **File Size**: Approximately 5.53 GB.
-4. **RAM Requirement**: Around 8.03 GB of RAM for efficient inference.
-5. **Compatibility**: Optimized for use with the `llama.cpp` engine, designed to provide efficient model inference on local machines.
+- Upload and preview CSV files in a Streamlit UI
+- Select a source column and generate entity-based web search queries
+- Scrape Bing results through ScraperAPI
+- Clean and truncate scraped text before LLM processing
+- Summarize aggregated results with a local Llama 2 model
+- Export generated search results as CSV
 
-Additionally, the model supports various quantization methods, allowing you to choose between `q2_K`, `q3_K_S`, `q4_K_S`, `q5_K_S`, and `q6_K`. Each quantization method offers different trade-offs between model performance (accuracy) and memory requirements.
+## Technology Stack
 
-## Usage Notes
+- **Language:** Python
+- **Framework/UI:** Streamlit
+- **Data Processing:** pandas
+- **Web Scraping:** requests, BeautifulSoup
+- **LLM Integration:** langchain, langchain-community (CTransformers)
 
-1. **Local Setup**: Ensure your system meets the necessary RAM and resource requirements for running large models, especially when using quantization methods like `q6_K`.
-2. **Model Location**: You can place the model file in a local directory, for example:
-   -C:/llmproject/llama-2-7b-chat.ggmlv3.q6_K.bin
+## Quick Start
 
+### 1) Clone the repository
 
-## Setup Instructions
+```bash
+git clone https://github.com/Vinayp-dev/AI-Agent.git
+cd AI-Agent
+```
 
-### Prerequisites
-1. **Python Version**: Ensure Python 3.8 or later is installed.
-2. Install the required Python libraries:
-   ```bash
-   pip install -r requirements.txt
-## Installation
+### 2) Install dependencies
 
-### Clone this repository:
+```bash
+pip install -r requirements.txt
+```
 
-git clone https://github.com/vinayp1120/AI-Agent
+### 3) Configure required values
 
+Configure environment variables before running:
 
-## Download and Set Up the Llama 2 Model
+```bash
+export SCRAPER_API_KEY="your_scraperapi_key"
+export LLAMA_MODEL_PATH="/absolute/path/to/llama-2-7b-chat.ggmlv3.q6_K.bin"
+```
 
-1. **Download the Llama 2 Model**:
-   - Download the `llama-2-7b-chat.ggmlv3.q6_K.bin` model file.
+`querycsv.py` reads these values via `os.getenv(...)` and falls back to the current defaults if they are not set.
 
-2. **Place the Model File**:
-   - After downloading, place the model file in the directory `C:/llmproject`.
-   
-   Alternatively, if you prefer a different directory, you can update the file path in the script. 
-   Locate the following line in the code and modify the path accordingly:
-   model = 'C:/llmproject/llama-2-7b-chat.ggmlv3.q6_K.bin'
+### 4) Run the app
 
-3.**Run the Streamlit app**:
--  Copy code
-  streamlit run app.py
-## Usage Guide
+```bash
+streamlit run querycsv.py
+```
 
-1. **Upload a CSV File**:
-   - Use the file uploader to upload your CSV data.
+## Project Structure
 
-2. **Select a Column for Querying**:
-   - Choose the column that contains the entities for your search.
+```text
+AI-Agent/
+├── querycsv.py         # Main Streamlit app and data/LLM workflow
+├── requirements.txt    # Python dependencies
+└── README.md           # Project documentation
+```
 
-3. **Define a Search Query Template**:
-   - Use `{entity}` as a placeholder in your query (e.g., "Get me the latest details of {entity}").
+## Usage Example
 
-4. **Limit the Search Scope**:
-   - Use the slider to limit the number of entities to query.
+1. Upload a CSV file
+2. Select a column containing entities (e.g., company names)
+3. Use a query template such as:
 
-5. **Generate Web Searches and Summaries**:
-   - Click the "Generate Web Searches and Response" button to start the scraping and summarization.
+```text
+Get me the latest details of {entity}
+```
 
-6. **Download Results**:
-   - Export the results as a CSV file for further analysis.
-   - 
-## API Keys and Environment Variables
+4. Click **Generate Web Searches and Response**
+5. Review summaries and download results as CSV
 
-### ScraperAPI Key:
-- The project uses **ScraperAPI** to bypass restrictions during web scraping.
-- Replace the default API key with your own:
-  ```python
-  api_key = "your_scraperapi_key"
+## Contributing
 
--YOU can obtain your API key from their website
+Contributions are welcome.
 
+1. Fork the repository
+2. Create a feature branch
+3. Make focused changes
+4. Open a pull request with a clear description
 
-## Challenges Encountered
+## License
 
-### Web Page Structure:
-- **Adapting to Changes in Bing's Search Result Structure**:
-  - Web scraping relies on the structure of Bing's search results. If Bing makes changes to its HTML structure, the scraping logic may break, requiring updates to the code to correctly extract data.
+License is currently **not specified** for this repository.
 
-### Performance Optimization:
-- **Handling the Llama 2 Model Locally**:
-  - Running the Llama 2 model locally, especially a large model like `llama-2-7b-chat.ggmlv3.q6_K.bin`, requires significant system resources. Optimizing the performance for faster and more efficient response generation has been a challenge, especially for limited hardware.
+## Author
 
-### Prompt Tuning:
-- **Improving Model Outputs**:
-  - Fine-tuning prompts to get the best possible summaries or responses from the model requires continuous adjustments. The goal is to ensure concise, clear, and relevant outputs based on the scraped data.
-
-### Running LLM on a Local Machine:
-- **Local Deployment**:
-  - Deploying large models like Llama 2 on a local machine can be resource-intensive, and optimizing their execution for both speed and memory usage is an ongoing challenge.
-
-### Web Scraping:
-- **Extracting Structured Data**:
-  - Structuring the results of the web scraping to ensure the data is clean, relevant, and usable for further processing or summarization can be complex. This includes handling diverse HTML structures and extracting only useful information.
-
-### Context Limit for Model:
-- **Model Input Length**:
-  - Llama 2 has a context limit, meaning it can only process a certain amount of input text. Managing large amounts of data and summarizing them within this context limit is a critical challenge. Ensuring that the most relevant information is included within the input to the model is crucial for generating useful outputs.
-
-## Loom Video Walkthrough
-
-Watch a 2-minute walkthrough of the project here:  
-[Watch the video](https://youtu.be/7axrvr2NZT8?si=1Wxzbb8PRRCwFaaQ)
-
-This video covers:
-- The overall purpose of the project.
-- Key features and how the dashboard works.
-- Notable code implementations and challenges faced.
-
-
-
-
-
-
-
+**Vinayp-dev**  
+GitHub: https://github.com/Vinayp-dev

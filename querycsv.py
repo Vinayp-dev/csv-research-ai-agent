@@ -5,6 +5,7 @@ from bs4 import BeautifulSoup
 from langchain.prompts import PromptTemplate
 from langchain_community.llms import CTransformers
 from time import sleep
+import os
 
 # Function to scrape the web using ScraperAPI
 import requests
@@ -12,9 +13,11 @@ from bs4 import BeautifulSoup
 import re
 
 
-def web_scrape(query, api_key="<scraper api>", max_length=500):
+def web_scrape(query, api_key=None, max_length=500):
     """Scrape search results from Bing using ScraperAPI and truncate the input."""
     try:
+        if api_key is None:
+            api_key = os.getenv("SCRAPER_API_KEY", "<scraper api>")
         # Prepare the search query and API URL
         search_query = query.replace(' ', '+')
         url = f"https://www.bing.com/search?q={search_query}"
@@ -85,7 +88,7 @@ def getLLamaresponse(input_text):
         cleaned_input = preprocess_text(input_text)
 
         llm = CTransformers(
-            model='C:/llmproject/llama-2-7b-chat.ggmlv3.q6_K.bin',
+            model=os.getenv("LLAMA_MODEL_PATH", 'C:/llmproject/llama-2-7b-chat.ggmlv3.q6_K.bin'),
             model_type='llama',
             config={'max_new_tokens': 720, 'temperature': 0.5}
         )
