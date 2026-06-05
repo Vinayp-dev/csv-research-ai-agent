@@ -45,10 +45,14 @@ pip install -r requirements.txt
 
 ### 3) Configure required values
 
-Update these values in `/tmp/workspace/Vinayp-dev/AI-Agent/querycsv.py` before running:
+Configure environment variables before running:
 
-- `api_key` in `web_scrape(...)` with your ScraperAPI key
-- `model` path in `getLLamaresponse(...)` to your local Llama model file
+```bash
+export SCRAPER_API_KEY="your_scraperapi_key"
+export LLAMA_MODEL_PATH="/absolute/path/to/llama-2-7b-chat.ggmlv3.q6_K.bin"
+```
+
+`querycsv.py` reads these values via `os.getenv(...)` and falls back to the current defaults if they are not set.
 
 ### 4) Run the app
 
